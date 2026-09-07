@@ -14,8 +14,6 @@
         margin: 0;
         padding: 0;
         overflow-x: hidden;
-        background: radial-gradient(circle at top left, #2c3e50, #000) !important;
-        color: #e0e0e0 !important;
     }
 
     /* Hero Section */
@@ -25,11 +23,10 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: radial-gradient(circle at top left, #2c3e50, #000);
-        color: white;
         text-align: center;
         padding: 4rem 1rem;
         margin-top: -2rem;
+        overflow: hidden;
     }
 
     .hero-content {
@@ -42,7 +39,7 @@
         font-weight: 900;
         line-height: 1.1;
         margin-bottom: 1.5rem;
-        background: linear-gradient(135deg, #fff, #95a5a6);
+        background: linear-gradient(135deg, var(--text-main), var(--text-muted));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         letter-spacing: -2px;
@@ -74,13 +71,12 @@
         transform: scale(1.05);
     }
 
-    /* Features Section */
     .section-title {
         text-align: center;
         font-size: 2.5rem;
         font-weight: 800;
         margin: 4rem 0 3rem;
-        color: #ffffff;
+        color: var(--text-main);
     }
 
     .features-grid {
@@ -91,15 +87,16 @@
     }
 
     .feature-card {
-        background: rgba(255, 255, 255, 0.08);
+        background: var(--glass-bg);
         backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--glass-border);
         padding: 2.5rem;
         border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        box-shadow: var(--glass-shadow);
         transition: transform 0.3s ease;
         text-align: center;
-        color: #e0e0e0;
+        color: var(--text-main);
     }
 
     .feature-card:hover {
@@ -130,16 +127,18 @@
     }
 
     .plan-card {
-        background: rgba(255, 255, 255, 0.08);
+        background: var(--glass-bg);
         backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         padding: 3rem;
         border-radius: 24px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--glass-shadow);
         text-align: center;
         transition: scale 0.3s ease;
         position: relative;
         overflow: hidden;
-        color: #e0e0e0;
+        color: var(--text-main);
     }
 
     .plan-card.popular {
@@ -176,7 +175,7 @@
         font-size: 3rem;
         font-weight: 800;
         margin: 1.5rem 0;
-        color: #ffffff;
+        color: var(--text-main);
     }
 
     .plan-price span {
@@ -234,7 +233,7 @@
                 class="btn btn-large btn-success">Get Started Today</a>
             {% endif %}
             <a href="{% url 'class_schedule' %}" class="btn btn-large"
-                style="background: transparent; border: 1px solid white;">View Schedule</a>
+                style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-main);">View Schedule</a>
         </div>
     </div>
 </div>
@@ -421,12 +420,12 @@
     </div>
 
     <div style="text-align: center; margin: 8rem 0;">
-        <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; color: #fff;">Still have questions?</h2>
-        <p style="color: rgba(255,255,255,0.6); margin-bottom: 2.5rem;">Our team is here to help you find the right path
+        <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--text-main);">Still have questions?</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2.5rem;">Our team is here to help you find the right path
             for your fitness
             journey.</p>
         <a href="{% url 'contact' %}" class="btn btn-large"
-            style="background: linear-gradient(135deg, #3498db, #2ecc71);">Contact Our Team</a>
+            style="background: linear-gradient(135deg, var(--accent-blue), var(--accent-green)); color: white;">Contact Our Team</a>
     </div>
 </div>
 {% endblock %}

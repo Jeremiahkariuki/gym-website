@@ -1,14 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
 /* main.css - Global styles extracted from base.html */
 
 :root, [data-theme="light"] {
     --bg-body: #f8fafc;
     --text-main: #0f172a;
     --text-muted: #64748b;
-    --bg-nav: #2c3e50;
+    --bg-nav: rgba(255, 255, 255, 0.8);
     --bg-card: rgba(255, 255, 255, 0.9);
     --border-card: rgba(226, 232, 240, 0.8);
-    --glass-bg: rgba(255, 255, 255, 0.85);
-    --glass-border: rgba(255, 255, 255, 0.6);
+    --glass-bg: rgba(255, 255, 255, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.8);
     --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
     --accent-blue: #3b82f6;
     --accent-green: #10b981;
@@ -40,7 +42,7 @@
 }
 
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Outfit', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--bg-body);
     color: var(--text-main);
     transition: background-color 0.3s ease, color 0.3s ease;
@@ -80,10 +82,16 @@ body {
 /* ── Navigation ── */
 nav {
     background-color: var(--bg-nav);
-    color: white;
+    color: var(--text-main);
     padding: 1rem;
     margin-bottom: 2rem;
-    transition: background-color 0.3s ease;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: background-color 0.3s ease, color 0.3s ease, border-bottom 0.3s ease;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 
