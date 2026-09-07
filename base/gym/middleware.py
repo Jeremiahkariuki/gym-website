@@ -1,5 +1,4 @@
 import re
-from django.shortcuts import get_object_or_none
 from base.gym.models import Tenant, TenantUserRole
 
 class TenantMiddleware:
