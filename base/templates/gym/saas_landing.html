@@ -1,0 +1,346 @@
+{% extends 'gym/base.html' %}
+{% load static %}
+
+{% block title %}GymFlow SaaS | All-in-One Cloud Management Platform for Gyms & Studios{% endblock %}
+
+{% block content %}
+<style>
+    .saas-hero-section {
+        position: relative;
+        padding: 5rem 1rem 4rem;
+        text-align: center;
+        overflow: hidden;
+    }
+    
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1.2rem;
+        background: rgba(99, 102, 241, 0.12);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        border-radius: 50px;
+        color: var(--primary-color, #6366f1);
+        font-weight: 600;
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(10px);
+    }
+
+    .saas-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.15;
+        margin-bottom: 1.5rem;
+    }
+
+    .gradient-text {
+        background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .saas-subtitle {
+        font-size: 1.25rem;
+        color: var(--text-muted, #94a3b8);
+        max-width: 720px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.6;
+    }
+
+    .hero-cta-group {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .saas-card {
+        background: var(--bg-card, rgba(255, 255, 255, 0.03));
+        border: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+        border-radius: 20px;
+        padding: 2rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        backdrop-filter: blur(12px);
+    }
+
+    .saas-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .pricing-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .pricing-card.popular {
+        border: 2px solid #6366f1;
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.25);
+    }
+
+    .popular-ribbon {
+        position: absolute;
+        top: -12px;
+        right: 20px;
+        background: linear-gradient(135deg, #6366f1, #a855f7);
+        color: white;
+        padding: 0.25rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .price-num {
+        font-size: 3rem;
+        font-weight: 800;
+        color: var(--text-main, #ffffff);
+    }
+
+    .feature-icon-box {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        background: rgba(99, 102, 241, 0.15);
+        color: #6366f1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .switch-toggle-wrapper {
+        display: inline-flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--bg-card, rgba(255, 255, 255, 0.05));
+        padding: 0.4rem 0.8rem;
+        border-radius: 50px;
+        border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+        margin-bottom: 3rem;
+    }
+
+    .toggle-lbl {
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+    }
+
+    .toggle-lbl.active {
+        color: #6366f1;
+    }
+</style>
+
+<div class="container py-4">
+    <!-- Hero Section -->
+    <div class="saas-hero-section">
+        <div class="hero-badge">
+            <i class="fa-solid fa-bolt"></i> Next-Gen Multi-Tenant Gym Platform
+        </div>
+        <h1 class="saas-title">
+            Run & Scale Your Fitness Empire with <br>
+            <span class="gradient-text">Automated Cloud Operations</span>
+        </h1>
+        <p class="saas-subtitle">
+            The all-in-one SaaS platform designed for gym owners, fitness clubs, and boutique studios. Streamline member check-ins, class scheduling, trainer management, and multi-branch finances in seconds.
+        </p>
+        
+        <div class="hero-cta-group">
+            <a href="{% url 'saas_onboard' %}?plan=pro" class="btn btn-primary btn-lg rounded-pill px-4 py-3 fw-bold shadow-lg">
+                <i class="fa-solid fa-rocket me-2"></i> Start 14-Day Free Trial
+            </a>
+            <a href="{% url 'home' %}" class="btn btn-outline-light btn-lg rounded-pill px-4 py-3 fw-bold">
+                <i class="fa-solid fa-play me-2"></i> Explore Live Gym Demo
+            </a>
+        </div>
+    </div>
+
+    <!-- Live Stats Bar -->
+    <div class="row g-4 my-4 text-center">
+        <div class="col-md-3 col-6">
+            <div class="saas-card py-3">
+                <h3 class="fw-bold gradient-text mb-0">500+</h3>
+                <small class="text-muted fw-semibold">Active Gym Facilities</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="saas-card py-3">
+                <h3 class="fw-bold gradient-text mb-0">120K+</h3>
+                <small class="text-muted fw-semibold">Active Members Managed</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="saas-card py-3">
+                <h3 class="fw-bold gradient-text mb-0">99.9%</h3>
+                <small class="text-muted fw-semibold">System Uptime Guarantee</small>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="saas-card py-3">
+                <h3 class="fw-bold gradient-text mb-0">4.9/5 ★</h3>
+                <small class="text-muted fw-semibold">Gym Owner Rating</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Features Grid -->
+    <div class="py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold display-6 mb-2">Everything You Need to Scale Your Gym</h2>
+            <p class="text-muted">Built from the ground up for modern high-performance fitness hubs.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4 col-sm-6">
+                <div class="saas-card h-100">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Instant QR Attendance</h4>
+                    <p class="text-muted small mb-0">Contactless QR code scanning and automated daily attendance tracking for fast member check-ins.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="saas-card h-100">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Multi-Branch Analytics</h4>
+                    <p class="text-muted small mb-0">Track revenue breakdown, daily expense logs, and profit margins across all your physical locations in real time.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="saas-card h-100">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-user-ninja"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Trainer & Class Planner</h4>
+                    <p class="text-muted small mb-0">Assign personal trainers, build recurring weekly class timetables, and let members enroll directly online.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="saas-card h-100">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Workout & Diet Builder</h4>
+                    <p class="text-muted small mb-0">Customized exercise routines, calorie macro breakdown, and body fat measurement logs per member profile.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="saas-card h-100">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Custom Brand Themes</h4>
+                    <p class="text-muted small mb-0">Personalize your gym workspace with your own custom brand logo, primary accent color, and custom subdomains.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6">
+                <div class="saas-card h-100">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Role-Based Security</h4>
+                    <p class="text-muted small mb-0">Fine-grained access controls for Gym Owners, Branch Managers, Personal Trainers, and Gym Members.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Matrix -->
+    <div class="py-5 text-center">
+        <h2 class="fw-bold display-6 mb-2">Flexible Subscription Plans</h2>
+        <p class="text-muted mb-4">Transparent pricing with no hidden fees. Upgrade or downgrade anytime.</p>
+
+        <div class="switch-toggle-wrapper">
+            <span class="toggle-lbl active" id="monthly-lbl" onclick="toggleBilling('monthly')">Monthly Billing</span>
+            <div class="form-check form-switch m-0 p-0 d-flex align-items-center">
+                <input class="form-check-input ms-0" type="checkbox" id="billingToggle" onchange="switchBillingToggle(this)">
+            </div>
+            <span class="toggle-lbl" id="yearly-lbl" onclick="toggleBilling('yearly')">Yearly Billing <span class="badge bg-success ms-1">Save 20%</span></span>
+        </div>
+
+        <div class="row g-4 justify-content-center align-items-stretch">
+            {% for plan in plans %}
+            <div class="col-lg-4 col-md-6">
+                <div class="saas-card pricing-card {% if plan.is_popular %}popular{% endif %} text-start">
+                    {% if plan.is_popular %}
+                        <div class="popular-ribbon">Most Popular</div>
+                    {% endif %}
+
+                    <h3 class="fw-bold mb-1">{{ plan.name }}</h3>
+                    <p class="text-muted small mb-3">For growing fitness facilities.</p>
+
+                    <div class="mb-4">
+                        <span class="price-num price-val" data-monthly="${{ plan.price_monthly|floatformat:0 }}" data-yearly="${{ plan.price_yearly|floatformat:0 }}">
+                            ${{ plan.price_monthly|floatformat:0 }}
+                        </span>
+                        <span class="text-muted small period-lbl">/ month</span>
+                    </div>
+
+                    <ul class="list-unstyled mb-4 flex-grow-1">
+                        <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> <strong>Up to {{ plan.max_branches }}</strong> Physical Branch(es)</li>
+                        <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> <strong>Up to {{ plan.max_members }}</strong> Active Members</li>
+                        {% for feature in plan.features %}
+                            <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> {{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    <a href="{% url 'saas_onboard' %}?plan={{ plan.slug }}" class="btn {% if plan.is_popular %}btn-primary{% else %}btn-outline-light{% endif %} w-100 rounded-pill py-2.5 fw-bold mt-auto">
+                        Get Started with {{ plan.name }}
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script>
+    function toggleBilling(type) {
+        const toggle = document.getElementById('billingToggle');
+        const monthlyLbl = document.getElementById('monthly-lbl');
+        const yearlyLbl = document.getElementById('yearly-lbl');
+
+        if (type === 'yearly') {
+            toggle.checked = true;
+            monthlyLbl.classList.remove('active');
+            yearlyLbl.classList.add('active');
+        } else {
+            toggle.checked = false;
+            yearlyLbl.classList.remove('active');
+            monthlyLbl.classList.add('active');
+        }
+        updatePrices(toggle.checked);
+    }
+
+    function switchBillingToggle(elem) {
+        toggleBilling(elem.checked ? 'yearly' : 'monthly');
+    }
+
+    function updatePrices(isYearly) {
+        const prices = document.querySelectorAll('.price-val');
+        const periods = document.querySelectorAll('.period-lbl');
+        
+        prices.forEach(p => {
+            p.textContent = isYearly ? p.getAttribute('data-yearly') : p.getAttribute('data-monthly');
+        });
+
+        periods.forEach(p => {
+            p.textContent = isYearly ? '/ year' : '/ month';
+        });
+    }
+</script>
+{% endblock %}

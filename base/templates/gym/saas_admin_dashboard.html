@@ -1,0 +1,109 @@
+{% extends 'gym/base.html' %}
+{% load static %}
+
+{% block title %}Super Admin SaaS Dashboard | Platform Metrics{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Platform Super Admin Dashboard</h2>
+            <p class="text-muted">Executive oversight for GymFlow SaaS platform MRR, active tenants, and growth.</p>
+        </div>
+        <a href="{% url 'saas_onboard' %}" class="btn btn-primary rounded-pill px-3 shadow-sm">
+            <i class="fa-solid fa-plus me-1"></i> Manual Gym Onboarding
+        </a>
+    </div>
+
+    <!-- Executive Metrics Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3 col-6">
+            <div class="card bg-dark text-white border-secondary p-3 rounded-4 shadow-sm">
+                <small class="text-muted fw-semibold">Monthly Recurring Revenue (MRR)</small>
+                <h2 class="fw-bold text-success mt-2 mb-0">${{ mrr|floatformat:2 }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card bg-dark text-white border-secondary p-3 rounded-4 shadow-sm">
+                <small class="text-muted fw-semibold">Annual Run Rate (ARR)</small>
+                <h2 class="fw-bold text-info mt-2 mb-0">${{ arr|floatformat:2 }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card bg-dark text-white border-secondary p-3 rounded-4 shadow-sm">
+                <small class="text-muted fw-semibold">Total Active Gym Tenants</small>
+                <h2 class="fw-bold text-warning mt-2 mb-0">{{ total_gyms }}</h2>
+            </div>
+        </div>
+        <div class="col-md-3 col-6">
+            <div class="card bg-dark text-white border-secondary p-3 rounded-4 shadow-sm">
+                <small class="text-muted fw-semibold">Total Managed Members</small>
+                <h2 class="fw-bold text-primary mt-2 mb-0">{{ total_members }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registered Tenants Table -->
+    <div class="card bg-dark text-white border-secondary rounded-4 shadow-sm mb-4">
+        <div class="card-header bg-transparent border-secondary py-3 d-flex justify-content-between align-items-center">
+            <h5 class="fw-bold mb-0"><i class="fa-solid fa-building-user me-2 text-primary"></i> Subscribed Gym Organizations</h5>
+            <span class="badge bg-secondary">{{ total_gyms }} Tenants</span>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Gym Facility Name</th>
+                            <th>Identifier (Slug)</th>
+                            <th>Owner Admin</th>
+                            <th>Subscription Plan</th>
+                            <th>Status</th>
+                            <th>Active Members</th>
+                            <th>Created On</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for t in tenants %}
+                        <tr>
+                            <td class="fw-bold">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div style="width: 12px; height: 12px; border-radius: 50%; background: {{ t.primary_color }};"></div>
+                                    {{ t.name }}
+                                </div>
+                            </td>
+                            <td><code>/tenant/{{ t.slug }}/</code></td>
+                            <td>{{ t.owner.get_full_name|default:t.owner.username }}</td>
+                            <td>
+                                <span class="badge bg-primary bg-opacity-25 text-primary border border-primary px-2.5 py-1">
+                                    {{ t.current_plan.name|default:"Free" }}
+                                </span>
+                            </td>
+                            <td>
+                                {% if t.subscription_status == 'active' %}
+                                    <span class="badge bg-success">Active</span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">{{ t.subscription_status|title }}</span>
+                                {% endif %}
+                            </td>
+                            <td class="fw-bold">{{ t.active_members_count }} / {{ t.current_plan.max_members|default:"∞" }}</td>
+                            <td class="small text-muted">{{ t.created_at|date:"M d, Y" }}</td>
+                            <td class="text-end">
+                                <a href="{% url 'switch_tenant' t.slug %}" class="btn btn-sm btn-outline-info rounded-pill px-3">
+                                    <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Open Workspace
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">No gym tenants registered yet.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,5 +1,36 @@
 from django.contrib import admin
-from .models import Member, Membership, MembershipPlan, Payment, Attendance, Expense, MeasurementLog, DietPlan, WorkoutPlan, Exercise, Trainer, TrainerAssignment, GymClass, ContactMessage
+from .models import (
+    SaaSPlan, Tenant, SaaSSubscription, TenantUserRole, Branch,
+    Member, Membership, MembershipPlan, Payment, Attendance, Expense,
+    MeasurementLog, DietPlan, WorkoutPlan, Exercise, Trainer,
+    TrainerAssignment, GymClass, ContactMessage
+)
+
+@admin.register(SaaSPlan)
+class SaaSPlanAdmin(admin.ModelAdmin):
+    list_display = ('name', 'price_monthly', 'price_yearly', 'max_members', 'max_branches', 'is_popular')
+    search_fields = ('name',)
+
+@admin.register(Tenant)
+class TenantAdmin(admin.ModelAdmin):
+    list_display = ('name', 'slug', 'owner', 'current_plan', 'subscription_status', 'created_at', 'is_active')
+    list_filter = ('subscription_status', 'is_active', 'current_plan')
+    search_fields = ('name', 'slug', 'owner__username')
+
+@admin.register(SaaSSubscription)
+class SaaSSubscriptionAdmin(admin.ModelAdmin):
+    list_display = ('tenant', 'plan', 'billing_cycle', 'status', 'amount', 'started_at', 'expires_at')
+    list_filter = ('billing_cycle', 'status')
+
+@admin.register(TenantUserRole)
+class TenantUserRoleAdmin(admin.ModelAdmin):
+    list_display = ('user', 'tenant', 'role')
+    list_filter = ('role', 'tenant')
+
+@admin.register(Branch)
+class BranchAdmin(admin.ModelAdmin):
+    list_display = ('name', 'tenant', 'phone', 'email', 'manager_name')
+    list_filter = ('tenant',)
 
 
 @admin.register(GymClass)

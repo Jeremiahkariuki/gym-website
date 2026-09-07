@@ -4,8 +4,13 @@ from django.views.generic import RedirectView
 from . import views
 
 urlpatterns = [
-    # Root
-    path("", views.home_view, name="home"),
+    # SaaS Public & Management Routes
+    path("", views.saas_landing_view, name="saas_landing"),
+    path("home/", views.home_view, name="home"),
+    path("onboard/", views.saas_onboarding_view, name="saas_onboard"),
+    path("saas-admin/", views.saas_admin_dashboard, name="saas_admin"),
+    path("tenant/switch/<slug:slug>/", views.switch_tenant_view, name="switch_tenant"),
+    path("tenant/<slug:slug>/dashboard/", views.dashboard, name="tenant_dashboard"),
     
     # Public Pages
     path("classes/", views.class_schedule_view, name="class_schedule"),

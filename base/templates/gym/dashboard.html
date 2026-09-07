@@ -40,7 +40,42 @@
     </div>
 </div>
 
-<!-- Key Performance Indicators (KPI) Stat Cards -->
+<!-- SaaS Workspace Tier & Capacity Banner -->
+{% if active_tenant %}
+<div class="card bg-dark text-white border-secondary rounded-4 p-3 mb-4 shadow-sm">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+            <div style="width: 42px; height: 42px; border-radius: 12px; background: {{ active_tenant.primary_color|default:'#6366f1' }}; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700;">
+                {{ active_tenant.name|slice:":1" }}
+            </div>
+            <div>
+                <h5 class="fw-bold mb-0 d-flex align-items-center gap-2">
+                    {{ active_tenant.name }}
+                    <span class="badge bg-primary bg-opacity-25 text-primary border border-primary px-2 py-0.5" style="font-size: 0.75rem;">
+                        {{ active_tenant.current_plan.name|default:"Pro" }} Tier
+                    </span>
+                    <span class="badge bg-success" style="font-size: 0.7rem;">Active Tenant</span>
+                </h5>
+                <small class="text-muted">Workspace Slug: <code>/tenant/{{ active_tenant.slug }}/</code></small>
+            </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-4">
+            <div class="text-end">
+                <small class="text-muted d-block">Member Capacity</small>
+                <strong class="text-white">{{ active_tenant.active_members_count }} / {{ active_tenant.current_plan.max_members|default:"1000" }}</strong>
+            </div>
+            <div class="text-end">
+                <small class="text-muted d-block">Branch Locations</small>
+                <strong class="text-white">{{ active_tenant.branches_count }} / {{ active_tenant.current_plan.max_branches|default:"5" }}</strong>
+            </div>
+            <a href="{% url 'saas_landing' %}#pricing" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold">
+                Upgrade Plan
+            </a>
+        </div>
+    </div>
+</div>
+{% endif %}
 <div class="stats-grid">
     <!-- Card 1: Total Members -->
     <div class="metric-card metric-card-accent-blue">

@@ -68,12 +68,15 @@ from .admin_management import (
 from .contact_messages import (
     contact_message_list, contact_message_detail, contact_message_delete,
 )
+from .saas import saas_landing_view, saas_onboarding_view, saas_admin_dashboard, switch_tenant_view
 from .branches import (
     branch_list, branch_create, branch_edit, branch_delete, set_active_branch
 )
 
 
 __all__ = [
+    # saas
+    "saas_landing_view", "saas_onboarding_view", "saas_admin_dashboard", "switch_tenant_view",
     # auth
     "LoginForm", "RegistrationForm", "logout_view", "register_view", "login_redirect_view", "staff_create",
     # portal
@@ -118,3 +121,4 @@ __all__ = [
     # branches
     "branch_list", "branch_create", "branch_edit", "branch_delete", "set_active_branch",
 ]
+

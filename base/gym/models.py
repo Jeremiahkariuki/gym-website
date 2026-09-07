@@ -4,7 +4,114 @@ from django.utils import timezone
 from datetime import timedelta
 import uuid
 
+# --- SaaS Platform Models ---
+
+class SaaSPlan(models.Model):
+    name = models.CharField(max_length=50)
+    slug = models.SlugField(unique=True)
+    price_monthly = models.DecimalField(max_digits=8, decimal_places=2, default=0.00)
+    price_yearly = models.DecimalField(max_digits=8, decimal_places=2, default=0.00)
+    max_members = models.IntegerField(default=100, help_text="Maximum allowed active members")
+    max_branches = models.IntegerField(default=1, help_text="Maximum allowed physical branches")
+    features_list = models.TextField(blank=True, help_text="Comma-separated feature highlights")
+    is_popular = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.name} (${self.price_monthly}/mo)"
+
+    @property
+    def features(self):
+        if not self.features_list:
+            return []
+        return [f.strip() for f in self.features_list.split(",") if f.strip()]
+
+
+class Tenant(models.Model):
+    STATUS_CHOICES = [
+        ("active", "Active Subscription"),
+        ("trialing", "Free Trial"),
+        ("past_due", "Past Due"),
+        ("canceled", "Canceled"),
+        ("expired", "Expired"),
+    ]
+    name = models.CharField(max_length=100)
+    slug = models.SlugField(max_length=100, unique=True, help_text="URL Identifier e.g. fitpulse")
+    owner = models.ForeignKey(User, on_delete=models.CASCADE, related_name="owned_tenants")
+    logo = models.ImageField(upload_to='tenant_logos/', blank=True, null=True)
+    custom_domain = models.CharField(max_length=150, blank=True, null=True, unique=True)
+    primary_color = models.CharField(max_length=20, default="#6366f1", help_text="Custom brand accent color")
+    
+    current_plan = models.ForeignKey(SaaSPlan, on_delete=models.SET_NULL, null=True, blank=True, related_name="tenants")
+    subscription_status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="trialing")
+    trial_ends_at = models.DateTimeField(null=True, blank=True)
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return f"{self.name} ({self.slug})"
+
+    @property
+    def active_members_count(self):
+        return self.members.count()
+
+    @property
+    def branches_count(self):
+        return self.branches.count()
+
+    @property
+    def is_within_member_limit(self):
+        if not self.current_plan:
+            return True
+        return self.active_members_count < self.current_plan.max_members
+
+    @property
+    def is_within_branch_limit(self):
+        if not self.current_plan:
+            return True
+        return self.branches_count < self.current_plan.max_branches
+
+
+class SaaSSubscription(models.Model):
+    BILLING_CHOICES = [
+        ("monthly", "Monthly"),
+        ("yearly", "Yearly"),
+    ]
+    tenant = models.ForeignKey(Tenant, on_delete=models.CASCADE, related_name="subscriptions")
+    plan = models.ForeignKey(SaaSPlan, on_delete=models.PROTECT)
+    billing_cycle = models.CharField(max_length=10, choices=BILLING_CHOICES, default="monthly")
+    status = models.CharField(max_length=20, choices=Tenant.STATUS_CHOICES, default="active")
+    amount = models.DecimalField(max_digits=8, decimal_places=2)
+    started_at = models.DateTimeField(default=timezone.now)
+    expires_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return f"{self.tenant.name} - {self.plan.name} ({self.status})"
+
+
+class TenantUserRole(models.Model):
+    ROLE_CHOICES = [
+        ("owner", "Gym Owner Admin"),
+        ("manager", "Branch Manager"),
+        ("trainer", "Gym Trainer"),
+        ("member", "Gym Member"),
+    ]
+    tenant = models.ForeignKey(Tenant, on_delete=models.CASCADE, related_name="user_roles")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="tenant_roles")
+    role = models.CharField(max_length=20, choices=ROLE_CHOICES, default="member")
+
+    class Meta:
+        unique_together = ("tenant", "user")
+
+    def __str__(self):
+        return f"{self.user.username} @ {self.tenant.name} ({self.role})"
+
+
+# --- Gym Models (Tenant Scoped) ---
+
 class Branch(models.Model):
+    tenant = models.ForeignKey(Tenant, on_delete=models.CASCADE, related_name="branches", null=True, blank=True)
     name = models.CharField(max_length=100)
     address = models.TextField()
     phone = models.CharField(max_length=20)
@@ -18,6 +125,7 @@ class Branch(models.Model):
         return self.name
 
 class Member(models.Model):
+    tenant = models.ForeignKey(Tenant, on_delete=models.CASCADE, related_name="members", null=True, blank=True)
     branch = models.ForeignKey(Branch, on_delete=models.CASCADE, related_name="members", null=True, blank=True)
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="member_profile", null=True, blank=True)
     full_name = models.CharField(max_length=120)

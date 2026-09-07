@@ -37,7 +37,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <!-- Main CSS -->
-    <link rel="stylesheet" href="{% static 'gym/css/main.css' %}?v=1.1">
+    <link rel="stylesheet" href="{% static 'gym/css/main.css' %}?v=1.3">
     
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -48,28 +48,46 @@
 <body class="{% block body_class %}{% endblock %}">
     <nav>
         <div class="container nav-container">
-            <div class="brand">
-                <span class="brand-gym">GYM</span>
-                <span class="brand-flow">FLOW</span>
-            </div>
+            <a href="{% url 'saas_landing' %}" class="brand text-decoration-none">
+                {% if active_tenant %}
+                    <span class="brand-gym">{{ active_tenant.name }}</span>
+                {% else %}
+                    <span class="brand-gym">GYM</span><span class="brand-flow">FLOW</span>
+                    <span class="badge bg-primary ms-2 rounded-pill shadow-sm" style="font-size: 0.65rem; text-transform: uppercase;">SaaS</span>
+                {% endif %}
+            </a>
             <div class="nav-links">
-                <!-- Public Links -->
+                <!-- SaaS Platform Links -->
+                <a href="{% url 'saas_landing' %}" class="{% if request.resolver_match.url_name == 'saas_landing' %}active{% endif %}">
+                    <i class="fa-solid fa-rocket nav-icon"></i> SaaS Home
+                </a>
+                
                 <a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">
-                    <i class="fa-solid fa-house-user nav-icon"></i> Home
+                    <i class="fa-solid fa-dumbbell nav-icon"></i> Gym Demo
                 </a>
 
                 {% if user.is_authenticated %}
-                {% if user.is_staff %}
-                <a href="{% url 'dashboard' %}"
-                    class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
-                    <i class="fa-solid fa-gauge-high nav-icon"></i> Dashboard
-                </a>
+                    {% if user.is_superuser %}
+                    <a href="{% url 'saas_admin' %}" class="badge bg-warning text-dark text-decoration-none px-2 py-1 align-self-center {% if request.resolver_match.url_name == 'saas_admin' %}fw-bold{% endif %}">
+                        <i class="fa-solid fa-crown me-1"></i> SaaS Admin
+                    </a>
+                    {% endif %}
+                    
+                    {% if user.is_staff %}
+                    <a href="{% url 'dashboard' %}"
+                        class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                        <i class="fa-solid fa-gauge-high nav-icon"></i> Workspace
+                    </a>
+                    {% else %}
+                    <a href="{% url 'portal_dashboard' %}"
+                        class="{% if request.resolver_match.url_name == 'portal_dashboard' %}active{% endif %}">
+                        <i class="fa-solid fa-gauge-high nav-icon"></i> Dashboard
+                    </a>
+                    {% endif %}
                 {% else %}
-                <a href="{% url 'portal_dashboard' %}"
-                    class="{% if request.resolver_match.url_name == 'portal_dashboard' %}active{% endif %}">
-                    <i class="fa-solid fa-gauge-high nav-icon"></i> Dashboard
-                </a>
-                {% endif %}
+                    <a href="{% url 'saas_onboard' %}" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold text-white align-self-center shadow-sm">
+                        <i class="fa-solid fa-plus-circle me-1"></i> Start Your Gym
+                    </a>
                 {% endif %}
 
                 <a href="{% url 'class_schedule' %}"
