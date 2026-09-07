@@ -59,9 +59,9 @@ body {
 }
 
 .theme-toggle-btn {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #ffd700;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -71,12 +71,14 @@ body {
     cursor: pointer;
     transition: all 0.3s ease;
     margin-left: 0.75rem;
-    font-size: 1rem;
+    font-size: 1.1rem;
+    box-shadow: var(--glass-shadow);
 }
 
 .theme-toggle-btn:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: var(--bg-card);
     transform: scale(1.1) rotate(15deg);
+    color: var(--accent-blue);
 }
 
 /* ── Navigation ── */
