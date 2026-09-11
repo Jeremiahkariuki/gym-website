@@ -19,7 +19,7 @@
         </div>
         <h1 class="hero-title">Welcome Back, Admin 👋</h1>
         <p class="hero-subtitle">
-            Here is your live facility performance, attendance velocity, and intelligence metrics for 
+            Here is your live facility performance, attendance velocity, and intelligence metrics for
             <strong>{{ today|date:"l, F d, Y" }}</strong>.
         </p>
     </div>
@@ -45,29 +45,33 @@
 <div class="card bg-dark text-white border-secondary rounded-4 p-3 mb-4 shadow-sm">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div class="d-flex align-items-center gap-3">
-            <div style="width: 42px; height: 42px; border-radius: 12px; background: {{ active_tenant.primary_color|default:'#6366f1' }}; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700;">
+            <div
+                style="width: 42px; height: 42px; border-radius: 12px; background: {{ active_tenant.primary_color|default:'#6366f1' }}; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 700;">
                 {{ active_tenant.name|slice:":1" }}
             </div>
             <div>
                 <h5 class="fw-bold mb-0 d-flex align-items-center gap-2">
                     {{ active_tenant.name }}
-                    <span class="badge bg-primary bg-opacity-25 text-primary border border-primary px-2 py-0.5" style="font-size: 0.75rem;">
+                    <span class="badge bg-primary bg-opacity-25 text-primary border border-primary px-2 py-0.5"
+                        style="font-size: 0.75rem;">
                         {{ active_tenant.current_plan.name|default:"Pro" }} Tier
                     </span>
                     <span class="badge bg-success" style="font-size: 0.7rem;">Active Tenant</span>
                 </h5>
-                <small class="text-muted">Workspace Slug: <code>/tenant/{{ active_tenant.slug }}/</code></small>
+                <small class="text-muted">Workspace <code>/tenant/{{ active_tenant.slug }}/</code></small>
             </div>
         </div>
 
         <div class="d-flex align-items-center gap-4">
             <div class="text-end">
                 <small class="text-muted d-block">Member Capacity</small>
-                <strong class="text-white">{{ active_tenant.active_members_count }} / {{ active_tenant.current_plan.max_members|default:"1000" }}</strong>
+                <strong class="text-white">{{ active_tenant.active_members_count }} / {{
+                    active_tenant.current_plan.max_members|default:"1000" }}</strong>
             </div>
             <div class="text-end">
                 <small class="text-muted d-block">Branch Locations</small>
-                <strong class="text-white">{{ active_tenant.branches_count }} / {{ active_tenant.current_plan.max_branches|default:"5" }}</strong>
+                <strong class="text-white">{{ active_tenant.branches_count }} / {{
+                    active_tenant.current_plan.max_branches|default:"5" }}</strong>
             </div>
             <a href="{% url 'saas_landing' %}#pricing" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-bold">
                 Upgrade Plan
@@ -89,7 +93,8 @@
             <div class="metric-value">{{ total_members }}</div>
         </div>
         <div class="metric-footer">
-            <span><i class="fas fa-check-circle" style="color: var(--neon-emerald); margin-right: 4px;"></i> {{ active_members_count }} Active Plans</span>
+            <span><i class="fas fa-check-circle" style="color: var(--neon-emerald); margin-right: 4px;"></i> {{
+                active_members_count }} Active Plans</span>
             <a href="{% url 'member_list' %}" style="color: var(--neon-blue); font-weight: 700; text-decoration: none;">
                 View Directory →
             </a>
@@ -111,7 +116,8 @@
             <span class="trend-badge trend-up">
                 <i class="fas fa-user-plus"></i> +{{ members_joined_today }} Joined Today
             </span>
-            <a href="{% url 'attendance_report' %}" style="color: var(--neon-emerald); font-weight: 700; text-decoration: none;">
+            <a href="{% url 'attendance_report' %}"
+                style="color: var(--neon-emerald); font-weight: 700; text-decoration: none;">
                 Audit →
             </a>
         </div>
@@ -129,8 +135,11 @@
             <div class="metric-value">${{ monthly_income|floatformat:0 }}</div>
         </div>
         <div class="metric-footer">
-            <span>Net Profit: <strong style="color: {% if net_monthly_profit >= 0 %}var(--neon-emerald){% else %}var(--neon-rose){% endif %};">${{ net_monthly_profit|floatformat:0 }}</strong></span>
-            <a href="{% url 'revenue_report' %}" style="color: var(--neon-amber); font-weight: 700; text-decoration: none;">
+            <span>Net Profit: <strong
+                    style="color: {% if net_monthly_profit >= 0 %}var(--neon-emerald){% else %}var(--neon-rose){% endif %};">${{
+                    net_monthly_profit|floatformat:0 }}</strong></span>
+            <a href="{% url 'revenue_report' %}"
+                style="color: var(--neon-amber); font-weight: 700; text-decoration: none;">
                 Financials →
             </a>
         </div>
@@ -145,7 +154,8 @@
             </div>
         </div>
         <div class="metric-body">
-            <div class="metric-value">{{ expiring_soon_count|add:pending_assignments_count|add:maintenance_count }}</div>
+            <div class="metric-value">{{ expiring_soon_count|add:pending_assignments_count|add:maintenance_count }}
+            </div>
         </div>
         <div class="metric-footer">
             <span>{{ expiring_soon_count }} Expiring &bull; {{ pending_assignments_count }} Requests</span>
@@ -255,7 +265,8 @@
                     <div style="text-align: right;">
                         <span class="expire-pill">Exp: {{ membership.end_date|date:"d M" }}</span>
                         <div style="margin-top: 6px;">
-                            <a href="{% url 'member_detail' membership.member.id %}" style="color: var(--neon-blue); font-size: 0.8rem; font-weight: 700; text-decoration: none;">
+                            <a href="{% url 'member_detail' membership.member.id %}"
+                                style="color: var(--neon-blue); font-size: 0.8rem; font-weight: 700; text-decoration: none;">
                                 View Profile →
                             </a>
                         </div>
@@ -282,7 +293,8 @@
                 <div class="renewal-row" style="border-left: 3px solid var(--neon-rose);">
                     <div>
                         <div style="font-weight: 700; color: #ffffff;">{{ item.name }}</div>
-                        <div style="font-size: 0.8rem; color: var(--text-muted);">Category: {{ item.category|default:"Equipment" }}</div>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Category: {{
+                            item.category|default:"Equipment" }}</div>
                     </div>
                     <span class="badge-neon badge-rose">Service Required</span>
                 </div>
@@ -307,12 +319,15 @@
                 <div class="renewal-row">
                     <div>
                         <div style="font-weight: 700; color: #ffffff;">{{ msg.name }}</div>
-                        <div style="font-size: 0.82rem; color: var(--text-secondary);">{{ msg.subject|truncatechars:35 }}</div>
+                        <div style="font-size: 0.82rem; color: var(--text-secondary);">{{ msg.subject|truncatechars:35
+                            }}</div>
                     </div>
                     <div style="text-align: right;">
-                        <span style="font-size: 0.75rem; color: var(--text-muted);">{{ msg.created_at|timesince }} ago</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">{{ msg.created_at|timesince }}
+                            ago</span>
                         <div>
-                            <a href="{% url 'contact_message_detail' msg.id %}" style="color: var(--neon-blue); font-size: 0.8rem; font-weight: 700; text-decoration: none;">
+                            <a href="{% url 'contact_message_detail' msg.id %}"
+                                style="color: var(--neon-blue); font-size: 0.8rem; font-weight: 700; text-decoration: none;">
                                 Read →
                             </a>
                         </div>
@@ -360,11 +375,13 @@
                         <td style="color: var(--text-secondary);">{{ a.member.phone|default:"N/A" }}</td>
                         <td>
                             <span class="badge-neon badge-emerald">
-                                <i class="far fa-clock" style="margin-right: 4px;"></i>{{ a.date|time:"H:i"|default:"Checked-in" }}
+                                <i class="far fa-clock" style="margin-right: 4px;"></i>{{
+                                a.date|time:"H:i"|default:"Checked-in" }}
                             </span>
                         </td>
                         <td>
-                            <a href="{% url 'member_detail' a.member.id %}" style="color: var(--neon-blue); font-weight: 700; text-decoration: none; font-size: 0.82rem;">
+                            <a href="{% url 'member_detail' a.member.id %}"
+                                style="color: var(--neon-blue); font-weight: 700; text-decoration: none; font-size: 0.82rem;">
                                 Profile
                             </a>
                         </td>
@@ -392,16 +409,17 @@
                     <div>
                         <div style="font-weight: 700; color: #ffffff;">{{ assignment.member.full_name }}</div>
                         <div style="font-size: 0.8rem; color: var(--text-secondary);">
-                            Requested: <strong style="color: var(--neon-blue);">{{ assignment.trainer.full_name }}</strong>
+                            Requested: <strong style="color: var(--neon-blue);">{{ assignment.trainer.full_name
+                                }}</strong>
                         </div>
                     </div>
                     <div style="display: flex; gap: 8px;">
-                        <a href="{% url 'trainer_assignment_action' assignment.id 'accept' %}" 
-                           class="badge-neon badge-emerald" style="text-decoration: none;">
+                        <a href="{% url 'trainer_assignment_action' assignment.id 'accept' %}"
+                            class="badge-neon badge-emerald" style="text-decoration: none;">
                             Approve
                         </a>
-                        <a href="{% url 'member_detail' assignment.member.id %}" 
-                           class="badge-neon badge-amber" style="text-decoration: none;">
+                        <a href="{% url 'member_detail' assignment.member.id %}" class="badge-neon badge-amber"
+                            style="text-decoration: none;">
                             View
                         </a>
                     </div>
@@ -421,15 +439,18 @@
             <h3 class="section-title-text"><i class="fas fa-file-invoice-dollar"></i> Intelligence Reports Hub</h3>
         </div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem;">
-            <a href="{% url 'attendance_report' %}" class="action-card-btn" style="flex-direction: column; text-align: center; justify-content: center; padding: 1.3rem;">
+            <a href="{% url 'attendance_report' %}" class="action-card-btn"
+                style="flex-direction: column; text-align: center; justify-content: center; padding: 1.3rem;">
                 <i class="fas fa-user-check" style="color: var(--neon-blue);"></i>
                 <span>Attendance Audit</span>
             </a>
-            <a href="{% url 'member_activity_list' %}" class="action-card-btn" style="flex-direction: column; text-align: center; justify-content: center; padding: 1.3rem;">
+            <a href="{% url 'member_activity_list' %}" class="action-card-btn"
+                style="flex-direction: column; text-align: center; justify-content: center; padding: 1.3rem;">
                 <i class="fas fa-chart-line" style="color: var(--neon-emerald);"></i>
                 <span>Activity Hub</span>
             </a>
-            <a href="{% url 'revenue_report' %}" class="action-card-btn" style="flex-direction: column; text-align: center; justify-content: center; padding: 1.3rem;">
+            <a href="{% url 'revenue_report' %}" class="action-card-btn"
+                style="flex-direction: column; text-align: center; justify-content: center; padding: 1.3rem;">
                 <i class="fas fa-vault" style="color: var(--neon-amber);"></i>
                 <span>Revenue P&L</span>
             </a>
@@ -439,61 +460,61 @@
 
 <!-- Chart.js Script Integrations -->
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-    // Shared chart formatting defaults
-    Chart.defaults.color = '#94a3b8';
-    Chart.defaults.font.family = 'system-ui, -apple-system, sans-serif';
+    document.addEventListener("DOMContentLoaded", function () {
+        // Shared chart formatting defaults
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = 'system-ui, -apple-system, sans-serif';
 
-    // 1. Financial Performance Chart (6 Months)
-    const finCtx = document.getElementById('financialChart').getContext('2d');
-    const incomeGradient = finCtx.createLinearGradient(0, 0, 0, 250);
-    incomeGradient.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
-    incomeGradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+        // 1. Financial Performance Chart (6 Months)
+        const finCtx = document.getElementById('financialChart').getContext('2d');
+        const incomeGradient = finCtx.createLinearGradient(0, 0, 0, 250);
+        incomeGradient.addColorStop(0, 'rgba(56, 189, 248, 0.4)');
+        incomeGradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
 
-    const expenseGradient = finCtx.createLinearGradient(0, 0, 0, 250);
-    expenseGradient.addColorStop(0, 'rgba(244, 63, 94, 0.3)');
-    expenseGradient.addColorStop(1, 'rgba(244, 63, 94, 0.0)');
+        const expenseGradient = finCtx.createLinearGradient(0, 0, 0, 250);
+        expenseGradient.addColorStop(0, 'rgba(244, 63, 94, 0.3)');
+        expenseGradient.addColorStop(1, 'rgba(244, 63, 94, 0.0)');
 
-    new Chart(finCtx, {
-        type: 'line',
-        data: {
-            labels: {{ monthly_labels_json|safe }},
-            datasets: [
-                {
-                    label: 'Revenue ($)',
-                    data: {{ monthly_income_json|safe }},
-                    borderColor: '#38bdf8',
-                    backgroundColor: incomeGradient,
-                    fill: true,
-                    tension: 0.4,
-                    borderWidth: 3,
-                    pointRadius: 4,
-                    pointHoverRadius: 6
+        new Chart(finCtx, {
+            type: 'line',
+            data: {
+                labels: {{ monthly_labels_json| safe }},
+        datasets: [
+        {
+            label: 'Revenue ($)',
+            data: {{ monthly_income_json| safe }},
+        borderColor: '#38bdf8',
+        backgroundColor: incomeGradient,
+        fill: true,
+        tension: 0.4,
+        borderWidth: 3,
+        pointRadius: 4,
+        pointHoverRadius: 6
                 },
-                {
-                    label: 'Expenses ($)',
-                    data: {{ monthly_expense_json|safe }},
-                    borderColor: '#f43f5e',
-                    backgroundColor: expenseGradient,
-                    fill: true,
-                    tension: 0.4,
-                    borderWidth: 2,
-                    borderDash: [5, 5],
-                    pointRadius: 3
+        {
+            label: 'Expenses ($)',
+            data: {{ monthly_expense_json| safe }},
+        borderColor: '#f43f5e',
+        backgroundColor: expenseGradient,
+        fill: true,
+        tension: 0.4,
+        borderWidth: 2,
+        borderDash: [5, 5],
+        pointRadius: 3
                 }
-            ]
+    ]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }
-            },
-            scales: {
-                x: { grid: { color: 'rgba(255, 255, 255, 0.05)' } },
-                y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, beginAtZero: true }
-            }
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'top', labels: { usePointStyle: true, boxWidth: 8 } }
+        },
+        scales: {
+            x: { grid: { color: 'rgba(255, 255, 255, 0.05)' } },
+            y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, beginAtZero: true }
         }
+    }
     });
 
     // 2. Membership Plan Distribution Chart
@@ -501,23 +522,23 @@ document.addEventListener("DOMContentLoaded", function () {
     new Chart(planCtx, {
         type: 'doughnut',
         data: {
-            labels: {{ plan_labels_json|safe }},
-            datasets: [{
-                data: {{ plan_counts_json|safe }},
-                backgroundColor: [
-                    '#38bdf8', '#10b981', '#f59e0b', '#a855f7', '#f43f5e', '#6366f1'
-                ],
-                borderWidth: 0
+            labels: {{ plan_labels_json| safe }},
+        datasets: [{
+            data: {{ plan_counts_json| safe }},
+        backgroundColor: [
+            '#38bdf8', '#10b981', '#f59e0b', '#a855f7', '#f43f5e', '#6366f1'
+        ],
+        borderWidth: 0
             }]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 15 } }
-            },
-            cutout: '70%'
-        }
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom', labels: { usePointStyle: true, padding: 15 } }
+        },
+        cutout: '70%'
+    }
     });
 
     // 3. 7-Day Attendance Volume Chart
@@ -525,27 +546,27 @@ document.addEventListener("DOMContentLoaded", function () {
     new Chart(attCtx, {
         type: 'bar',
         data: {
-            labels: {{ attendance_days_json|safe }},
-            datasets: [{
-                label: 'Check-ins',
-                data: {{ attendance_counts_json|safe }},
-                backgroundColor: 'rgba(16, 185, 129, 0.85)',
-                hoverBackgroundColor: '#10b981',
-                borderRadius: 8,
-                borderSkipped: false
+            labels: {{ attendance_days_json| safe }},
+        datasets: [{
+            label: 'Check-ins',
+            data: {{ attendance_counts_json| safe }},
+        backgroundColor: 'rgba(16, 185, 129, 0.85)',
+        hoverBackgroundColor: '#10b981',
+        borderRadius: 8,
+        borderSkipped: false
             }]
         },
         options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-                legend: { display: false }
-            },
-            scales: {
-                x: { grid: { display: false } },
-                y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, beginAtZero: true, ticks: { stepSize: 1 } }
-            }
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            x: { grid: { display: false } },
+            y: { grid: { color: 'rgba(255, 255, 255, 0.05)' }, beginAtZero: true, ticks: { stepSize: 1 } }
         }
+    }
     });
 });
 </script>
