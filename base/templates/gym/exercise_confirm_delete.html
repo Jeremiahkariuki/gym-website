@@ -7,7 +7,7 @@
 
 <div class="card" style="max-width: 600px; margin: 0 auto; text-align: center;">
     <h2 style="color: var(--danger-color);">Delete Exercise</h2>
-    <p>Are you sure you want to delete the exercise "<strong>{{ exercise.name }}</strong>"?</p>
+    <p>Are you sure you want to delete the "<strong>{{ exercise.name }}</strong>"?</p>
 
     <form method="POST" style="margin-top: 2rem;">
         {% csrf_token %}
