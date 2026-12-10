@@ -1,5 +1,5 @@
 {% extends "gym/base.html" %}
-{% block title %}Welcome to GYMFLOW | Experience the Peak of Fitness{% endblock %}
+{% block title %}Welcome to GYMPRO | Experience the Peak of Fitness{% endblock %}
 
 {% block extra_css %}
 <style>
@@ -233,7 +233,8 @@
                 class="btn btn-large btn-success">Get Started Today</a>
             {% endif %}
             <a href="{% url 'class_schedule' %}" class="btn btn-large"
-                style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-main);">View Schedule</a>
+                style="background: var(--glass-bg); border: 1px solid var(--glass-border); color: var(--text-main);">View
+                Schedule</a>
         </div>
     </div>
 </div>
@@ -365,7 +366,8 @@
                 <a href="{% url 'portal_subscribe' plan.id %}" class="btn plan-btn" data-plan-name="{{ plan.name }}"
                     data-is-my-plan="false"
                     style="width: 100%; padding: 1rem; border-radius: 12px; font-weight: 700; color: white; background: var(--accent-blue);">
-                    {% if plan.duration_days == 1 %}Daily{% elif plan.duration_days <= 31 %}Monthly{% elif plan.duration_days >= 360 %}Yearly{% else %}Select Plan{% endif %}
+                    {% if plan.duration_days == 1 %}Daily{% elif plan.duration_days <= 31 %}Monthly{% elif
+                        plan.duration_days>= 360 %}Yearly{% else %}Select Plan{% endif %}
                 </a>
                 {% endif %}
                 {% else %}
@@ -420,12 +422,14 @@
     </div>
 
     <div style="text-align: center; margin: 8rem 0;">
-        <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--text-main);">Still have questions?</h2>
+        <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 1.5rem; color: var(--text-main);">Still have
+            questions?</h2>
         <p style="color: var(--text-muted); margin-bottom: 2.5rem;">Our team is here to help you find the right path
             for your fitness
             journey.</p>
         <a href="{% url 'contact' %}" class="btn btn-large"
-            style="background: linear-gradient(135deg, var(--accent-blue), var(--accent-green)); color: white;">Contact Our Team</a>
+            style="background: linear-gradient(135deg, var(--accent-blue), var(--accent-green)); color: white;">Contact
+            Our Team</a>
     </div>
 </div>
 {% endblock %}
