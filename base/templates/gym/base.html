@@ -72,7 +72,7 @@
                 {% if user.is_superuser %}
                 <a href="{% url 'saas_admin' %}"
                     class="badge bg-warning text-dark text-decoration-none px-2 py-1 align-self-center {% if request.resolver_match.url_name == 'saas_admin' %}fw-bold{% endif %}">
-                    <i class="fa-solid fa-crown me-1"></i> SaaS Admin
+                    <i class="fa-solid fa-crown me-1"></i> User Admin
                 </a>
                 {% endif %}
 
